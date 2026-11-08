@@ -1,4 +1,3 @@
-
 <div align="center">
 
 <img width="100" height="100" alt="logo" src="https://github.com/user-attachments/assets/3b6faa48-430b-4a94-90b8-6db1daa37778" />
@@ -19,7 +18,9 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 # Features
 
-- [x] Fully supports standard OIDC 1.0 / OAuth 2.0 capabilities
+- [x] Easy to use, and get started quickly.
+- [x] Fully supports standard OIDC 1.0 / OAuth 2.0 capabilities.
+- 
 
 …
 
@@ -30,8 +31,7 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 | Options | Requirements |
 | --- | --- |
 | Python | ≥3.10 |
-| SQLite | Built-in |
-| MySQL | ≥5.7 / ≥8.0 |
+| MySQL | Optional ≥5.7 / ≥8.0 |
 | Redis | Optional |
 
 2. Install and launch
@@ -56,8 +56,18 @@ python main.py
 ```
 
 
-
 # License
 
 [MIT License](https://github.com/gongzihanyoyo/LynkAuth/blob/main/LICENSE)
 
+# Contact Us
+
+- [Email gongzihanyoyo@163.com](mailto:gongzihanyoyo@163.com)
+- [Bilibili @gongzihanyoyo](https://space.bilibili.com/2104835974)
+- [QQ Group 1121921830](https://qm.qq.com/q/5MC4g8pCso​)
+
+# Sponsor Us
+
+| Alipay |
+| --- |
+| <img width="120" height="120" alt="IMG_20261108_235134" src="https://github.com/user-attachments/assets/339cc9fc-f64f-4a53-8f66-1fd499e6709d" /> |
