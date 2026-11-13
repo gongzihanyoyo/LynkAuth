@@ -20,21 +20,35 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 - [x] Easy to use, and get started quickly.
 - [x] Fully supports standard OIDC 1.0 / OAuth 2.0 capabilities.
-- 
+- [x] i18n support, enabling to serve the world.
 
 …
 
 # Quick Start
 
-1. Operating system requirements
+1. Operating environment requirements
 
 | Options | Requirements |
 | --- | --- |
-| Python | ≥3.10 |
-| MySQL | Optional ≥5.7 / ≥8.0 |
-| Redis | Optional |
+| Python | (Source Code) ≥3.10 |
+| MySQL | (Optional) ≥5.7 / ≥8.0 |
+| Redis | (Optional) ≥2.8 |
 
-2. Install and launch
+2. Start using Docker
+
+  - Terminal
+
+```bash
+Comming Soon
+```
+
+  - Docker Compose
+
+```docker compose
+Comming Soon
+```
+
+3. Start from source code
 
 ```bash
 
@@ -54,6 +68,7 @@ pip install -r requirements.txt
 python main.py
 
 ```
+
 
 
 # License
