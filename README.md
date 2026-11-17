@@ -16,21 +16,21 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 </div>
 
-# Features
+## Features
 
 - [x] Easy to use, and get started quickly.
 - [x] Fully supports standard OIDC 1.0 / OAuth 2.0 capabilities.
+- [x]  114514
 - [x] i18n support, enabling to serve the world.
 
 …
 
-# Quick Start
+## Quick Start
 
 1. Operating environment requirements
 
 | Options | Requirements |
 | --- | --- |
-| Python | (Source Code) ≥3.10 |
 | MySQL | (Optional) ≥5.7 / ≥8.0 |
 | Redis | (Optional) ≥2.8 |
 
@@ -48,18 +48,23 @@ Comming Soon
 Comming Soon
 ```
 
-3. Start from source code
+## Start from source code
+
+| Options | Requirements |
+| --- | --- |
+| Python | (Source Code) ≥3.10 |
+| MySQL | (Optional) ≥5.7 / ≥8.0 |
+| Redis | (Optional) ≥2.8 |
 
 ```bash
-
-# Enter the program directory
-cd LynkAuth
+# Download the source code
+git clone https://github.com/gongzihanyoyo/LynkAuth
 
 # (Optional) Create and activate a venv
 python -m venv .venv
 
 .venv\Scripts\activate # (Windows)
-source .venv/bin/activate # (macOS / Linux)
+source .venv/bin/activate # (macOS/Linux)
 
 # Install dependencies
 pip install -r requirements.txt
@@ -69,19 +74,34 @@ python main.py
 
 ```
 
+Then visit <http://127.0.0.1:2501> (Default).
+
+## About `config.json`
+
+1. Rules of load
+
+By default, it reads the `config.json` file in the project root directory. The environment variable `LYNKAUTH_CONFIG` can be used to specify a different path (relative paths will be resolved based on the project root directory).
+
+- Missing files → Generate with default values; missing fields → Fill with default values and write back; unknown fields → Ignore at runtime but **retain in the file** to prevent old versions from overwriting new configuration.
+- The write operation employs the "temporary file + atomic replacement" method, renaming and backing up the corrupted old file before writing.
+
+The fields saved in the backend "Settings" page will be immediately written to `config.json` and take effect; exceptions include `server.host` / `server.port` (the interface will prompt a process restart after saving) and database switching (which requires a forced re-login).
+
+The `config.json` file contains the JWT private key and administrator password. **Do not commit it to repo directly**.
 
 
-# License
+
+
+## License
 
 [MIT License](https://github.com/gongzihanyoyo/LynkAuth/blob/main/LICENSE)
 
-# Contact Us
+## Contact Us
 
-- [Email gongzihanyoyo@163.com](mailto:gongzihanyoyo@163.com)
 - [Bilibili @gongzihanyoyo](https://space.bilibili.com/2104835974)
 - [QQ Group 1121921830](https://qm.qq.com/q/5MC4g8pCso​)
 
-# Sponsor Us
+## Sponsor Us
 
 | Alipay |
 | --- |
