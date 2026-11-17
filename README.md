@@ -7,7 +7,7 @@
 A self-hosted unified OIDC / OAuth2.0 platform.
 
 
-<a href="https://github.com/gongzihanyoyo/LynkAuth/blob/main/LICENSE"><img src="https://img.shields.io/github/license/gongzihanyoyo/LynkAuth" alt="License" /></a>
+<a href="https://github.com/gongzihanyoyo/LynkAuth/blob/main/LICENSE"><img src="https://img.shields.io/github/license/gongzihanyoyo/LynkAuth" alt="MIT License" /></a>
 <a href="https://github.com/gongzihanyoyo/LynkAuth/releases"><img src="https://img.shields.io/github/release/gongzihanyoyo/LynkAuth" alt="Latest" /></a>
 
 by [**Jitaimei Studio**](https://www.jitaimei.top)
@@ -29,7 +29,7 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 1. Operating environment requirements
 
-| Options | Requirements |
+| Requirements | Versions |
 | --- | --- |
 | MySQL | (Optional) ≥5.7 / ≥8.0 |
 | Redis | (Optional) ≥2.8 |
@@ -48,9 +48,9 @@ Comming Soon
 Comming Soon
 ```
 
-## Start from source code
+## Start From Source Code
 
-| Options | Requirements |
+| Requirements | Versions |
 | --- | --- |
 | Python | (Source Code) ≥3.10 |
 | MySQL | (Optional) ≥5.7 / ≥8.0 |
@@ -88,6 +88,8 @@ By default, it reads the `config.json` file in the project root directory. The e
 The fields saved in the backend "Settings" page will be immediately written to `config.json` and take effect; exceptions include `server.host` / `server.port` (the interface will prompt a process restart after saving) and database switching (which requires a forced re-login).
 
 The `config.json` file contains the JWT private key and administrator password. **Do not commit it to repo directly**.
+
+2. `brand`
 
 
 
