@@ -20,29 +20,21 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 - [x] Easy to use, and get started quickly.
 - [x] Fully supports standard OIDC 1.0 / OAuth 2.0 capabilities.
-- [x]  114514
+- [x] Highly customizable, allowing to create your own brand.
 - [x] i18n support, enabling to serve the world.
+- [x] CAPTCHA, TOTP, Passkeys, Email, MCP, etc.
 
 …
 
 ## Quick Start
 
-1. Operating environment requirements
-
-| Requirements | Versions |
-| --- | --- |
-| MySQL | (Optional) ≥5.7 / ≥8.0 |
-| Redis | (Optional) ≥2.8 |
-
-2. Start using Docker
-
-  - Terminal
+- Terminal
 
 ```bash
 Comming Soon
 ```
 
-  - Docker Compose
+- Docker Compose
 
 ```docker compose
 Comming Soon
@@ -52,7 +44,7 @@ Comming Soon
 
 | Requirements | Versions |
 | --- | --- |
-| Python | (Source Code) ≥3.10 |
+| Python | ≥3.10 |
 | MySQL | (Optional) ≥5.7 / ≥8.0 |
 | Redis | (Optional) ≥2.8 |
 
@@ -91,6 +83,22 @@ The `config.json` file contains the JWT private key and administrator password. 
 
 2. `brand`
 
+| Field | Default Value | Description |
+| --- | --- | --- |
+| `name` | `LynkAuth` | Platform Name |
+| `tagline` | `{"zh-CN": "统一身份认证平台", "en": "Unified identity platform"}` | Subtitle |
+| `logo` | `/media/logo.png` | Logo address |
+| `background_image` | `""` | Login page background image |
+| `theme_color` | `#5b7cfa` | Theme color |
+| `footer_text` | `""` | Footer copyright/description text |
+| `footer_links[]` | Terms of Use, Privacy Policy | Footer Links |
+| `robots_txt` | Built-in default rule | `/robots.txt` |
+| `terms.mode` | `internal` | `internal` built-in page; `external` redirects to url |
+| `terms.url` | `""` | The redirect address when `mode=external` |
+| `terms.title` | Multilingual title | Agreement page title |
+| `terms.content` | Multilingual Markdown | Agreement text |
+| `terms.updated_at` | `0` | Last updated timestamp (s), automatically written |
+| `privacy.*` | ditto | Privacy policy, structured in accordance with `terms` |
 
 
 
