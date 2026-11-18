@@ -28,10 +28,10 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 ## Quick Start
 
-- Terminal
+- Fast launch
 
 ```bash
-Comming Soon
+docker run -d --name lynkauth -p 2501:2501 gongzihanyoyo/lynkauth:v0.1.26111701
 ```
 
 - Docker Compose
