@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Authorize</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-bg hidden" data-brand-bg></div>
+
+  <div class="auth-controls">
+    <select class="select" data-language-select aria-label="Language"></select>
+    <button type="button" class="btn-icon" data-theme-toggle></button>
+  </div>
+
+  <main class="auth-shell consent-shell">
+    <section class="auth-card">
+      <div class="row-between mb-2">
+        <a class="brand-lockup" href="/">
+          <img data-brand-logo src="/media/logo.png" alt="LynkAuth" style="width:34px;height:34px;border-radius:10px">
+          <span class="brand-name" data-brand-name style="font-size:15px">LynkAuth</span>
+        </a>
+        <span class="badge badge-primary">OAuth 2.0 · OIDC</span>
+      </div>
+
+      <div id="consent-content" class="hidden">
+        <div class="consent-head">
+          <div class="consent-logo" id="client-logo"></div>
+          <div>
+            <div class="consent-client" id="client-name"></div>
+            <div class="small muted" id="client-desc"></div>
+            <div class="mt-1">
+              <span class="badge badge-primary hidden" id="client-certification"></span>
+            </div>
+          </div>
+        </div>
+
+        <h1 data-i18n="authorize.title"></h1>
+        <p class="subtitle" id="request-text"></p>
+
+        <div class="consent-user">
+          <div id="consent-avatar"></div>
+          <div>
+            <div class="small faint" data-i18n="authorize.signed_in_as"></div>
+            <div id="consent-user-name" style="font-weight:600"></div>
+            <div class="small muted" id="consent-user-email"></div>
+          </div>
+        </div>
+
+        <div class="field-label" data-i18n="authorize.scopes"></div>
+        <div class="scope-list" id="scope-list"></div>
+
+        <label class="checkbox">
+          <input type="checkbox" id="remember">
+          <span data-i18n="authorize.remember"></span>
+        </label>
+
+        <div class="consent-actions">
+          <button class="btn btn-ghost" type="button" id="deny" data-i18n="authorize.deny"></button>
+          <button class="btn" type="button" id="approve" data-i18n="authorize.approve"></button>
+        </div>
+
+        <p class="hint mt-2" data-i18n="authorize.client_note"></p>
+      </div>
+
+      <div id="consent-error" class="hidden">
+        <h1 data-i18n="authorize.invalid"></h1>
+        <p class="subtitle" data-i18n="authorize.invalid_desc"></p>
+        <p class="form-error is-visible" id="consent-error-text"></p>
+        <a class="btn btn-block mt-2" href="/console" data-i18n="common.back_home"></a>
+      </div>
+
+      <footer class="auth-footer" data-site-footer></footer>
+    </section>
+  </main>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script type="module" src="/js/authorize.js"></script>
+</body>
+</html>

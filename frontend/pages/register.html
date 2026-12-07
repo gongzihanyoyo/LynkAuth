@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Create account</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-bg hidden" data-brand-bg></div>
+
+  <div class="auth-controls">
+    <select class="select" data-language-select aria-label="Language"></select>
+    <button type="button" class="btn-icon" data-theme-toggle></button>
+  </div>
+
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="/">
+        <img data-brand-logo src="/media/logo.png" alt="LynkAuth">
+        <span>
+          <span class="brand-name" data-brand-name>LynkAuth</span>
+          <span class="brand-tagline" data-brand-tagline></span>
+        </span>
+      </a>
+
+      <div>
+        <h2 class="auth-headline" data-i18n="login.headline"></h2>
+        <p class="auth-subline" data-i18n="login.subline"></p>
+      </div>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <span data-i18n="login.feature1"></span>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <span data-i18n="login.feature2"></span>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <span data-i18n="login.feature3"></span>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="auth-card">
+      <div id="register-body">
+        <h1 data-i18n="register.title"></h1>
+        <p class="subtitle" data-i18n="register.subtitle"></p>
+
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="reg-username" data-i18n="register.username"></label>
+            <input class="input" id="reg-username" type="text" autocomplete="username" required>
+            <span class="hint" data-i18n="register.username_hint"></span>
+          </div>
+
+          <div class="field" id="email-field">
+            <label for="reg-email"><span data-i18n="register.email"></span> <span class="faint" id="email-optional"></span></label>
+            <input class="input" id="reg-email" type="email" autocomplete="email" data-i18n-placeholder="login.email_placeholder">
+            <span class="hint" id="email-hint" data-i18n="register.email_hint_optional"></span>
+          </div>
+
+          <div class="field" id="code-field">
+            <label for="reg-code" data-i18n="register.code"></label>
+            <div class="input-group">
+              <input class="input" id="reg-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" data-i18n-placeholder="login.code_placeholder">
+              <button type="button" class="btn btn-ghost" id="reg-send-code" data-i18n="register.send_code"></button>
+            </div>
+            <div class="mt-1" id="captcha-email-code"></div>
+          </div>
+
+          <div class="field">
+            <label for="reg-password" data-i18n="register.password"></label>
+            <div class="password-wrap">
+              <input class="input" id="reg-password" type="password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-password-toggle></button>
+            </div>
+            <div class="strength" id="strength" data-score="0"><span></span></div>
+            <div class="field-hint" data-i18n="policy.title"></div>
+            <div class="policy-list" data-password-policy></div>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm" data-i18n="register.password_confirm"></label>
+            <div class="password-wrap">
+              <input class="input" id="reg-confirm" type="password" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-password-toggle></button>
+            </div>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" id="reg-agree">
+            <span id="agree-text"></span>
+          </label>
+
+          <div class="mt-2" id="captcha-register"></div>
+
+          <button class="btn btn-block mt-2" type="submit" id="reg-submit" data-i18n="register.submit"></button>
+        </form>
+
+        <div class="auth-switch">
+          <span data-i18n="register.have_account"></span>
+          <a href="/login" data-i18n="register.sign_in"></a>
+        </div>
+      </div>
+
+      <div id="register-closed" class="hidden">
+        <h1 data-i18n="register.closed_title"></h1>
+        <p class="subtitle" data-i18n="register.closed_desc"></p>
+        <a class="btn btn-block mt-2" href="/login" data-i18n="register.sign_in"></a>
+      </div>
+
+      <footer class="auth-footer" data-site-footer></footer>
+    </section>
+  </main>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

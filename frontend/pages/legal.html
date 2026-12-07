@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Document</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-bg hidden" data-brand-bg></div>
+
+  <div class="auth-controls">
+    <select class="select" data-language-select aria-label="Language"></select>
+    <button type="button" class="btn-icon" data-theme-toggle></button>
+  </div>
+
+  <main class="auth-shell consent-shell">
+    <section class="auth-card">
+      <div class="row-between mb-2">
+        <a class="brand-lockup" href="/">
+          <img data-brand-logo src="/media/logo.png" alt="LynkAuth" style="width:34px;height:34px;border-radius:10px">
+          <span class="brand-name" data-brand-name style="font-size:15px">LynkAuth</span>
+        </a>
+        <a class="btn btn-ghost btn-sm" href="/" data-i18n="legal.back"></a>
+      </div>
+
+      <h1 id="doc-title">—</h1>
+      <p class="subtitle" id="doc-updated"></p>
+
+      <div class="md-body" id="doc-content"></div>
+
+      <div id="doc-missing" class="hidden">
+        <p class="form-error is-visible" data-i18n="legal.not_found"></p>
+        <a class="btn btn-block mt-2" href="/" data-i18n="common.back_home"></a>
+      </div>
+
+      <footer class="auth-footer" data-site-footer></footer>
+    </section>
+  </main>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script type="module" src="/js/legal.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+services:
+  lynkauth:
+    build: .
+    image: lynkauth:0.1.26120701
+    container_name: lynkauth
+    restart: unless-stopped
+    ports:
+      - "2501:2501"
+    environment:
+      # The application writes config.json with "temp file + rename", which a
+      # single-file bind mount cannot support. Mount a directory instead.
+      LYNKAUTH_CONFIG: /app/conf/config.json
+      LYNKAUTH_HOST: 0.0.0.0
+      LYNKAUTH_PORT: "2501"
+      TZ: Asia/Shanghai
+    volumes:
+      # conf/ holds config.json (and nothing else is required).
+      - ./conf:/app/conf
+      # data/ holds SQLite, uploads, the IP database and backups.
+      - ./data:/app/data
+      # Mounting the whole checkout also works. Use it *instead of* the two
+      # mounts above and set LYNKAUTH_CONFIG=/app/config.json.
+      # - .:/app
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os,urllib.request; port=os.environ.get('LYNKAUTH_PORT','2501'); urllib.request.urlopen('http://127.0.0.1:'+port+'/api/public/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Device authorization</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-bg hidden" data-brand-bg></div>
+
+  <div class="auth-controls">
+    <select class="select" data-language-select aria-label="Language"></select>
+    <button type="button" class="btn-icon" data-theme-toggle></button>
+  </div>
+
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="/">
+        <img data-brand-logo src="/media/logo.png" alt="LynkAuth">
+        <span>
+          <span class="brand-name" data-brand-name>LynkAuth</span>
+          <span class="brand-tagline" data-brand-tagline></span>
+        </span>
+      </a>
+
+      <div>
+        <h2 class="auth-headline" data-i18n="device.headline"></h2>
+        <p class="auth-subline" data-i18n="device.headline_desc"></p>
+      </div>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <span data-i18n="device.feature1"></span>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <span data-i18n="device.feature2"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div id="device-entry">
+        <h1 data-i18n="device.title"></h1>
+        <p class="subtitle" data-i18n="device.subtitle"></p>
+
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <form id="device-form" novalidate>
+          <div class="field">
+            <label for="device-code" data-i18n="device.code"></label>
+            <input class="input device-code-input" id="device-code" type="text" inputmode="text"
+                   autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9"
+                   placeholder="ABCD-EFGH">
+            <span class="hint" data-i18n="device.code_hint"></span>
+          </div>
+          <button class="btn btn-block mt-2" type="submit" id="device-continue" data-i18n="device.continue"></button>
+        </form>
+      </div>
+
+      <div id="device-confirm" class="hidden">
+        <h1 data-i18n="device.confirm_title"></h1>
+        <p class="subtitle" id="device-client-name"></p>
+        <div class="metric-list" id="device-details"></div>
+        <div class="row gap-1 mt-2">
+          <button class="btn flex-1" type="button" id="device-approve" data-i18n="device.approve"></button>
+          <button class="btn btn-ghost flex-1" type="button" id="device-deny" data-i18n="device.deny"></button>
+        </div>
+        <button class="link-btn mt-2" type="button" id="device-back" data-i18n="device.back"></button>
+      </div>
+
+      <div id="device-done" class="hidden">
+        <h1 id="device-done-title"></h1>
+        <p class="subtitle" id="device-done-desc"></p>
+        <a class="btn btn-block mt-2" href="/console" data-i18n="device.go_console"></a>
+      </div>
+
+      <footer class="auth-footer" data-site-footer></footer>
+    </section>
+  </main>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script type="module" src="/js/device.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Build context hygiene for `docker build`.
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+DOCKER.md
+
+# Python caches and local envs
+__pycache__
+**/__pycache__
+*.py[cod]
+.venv
+venv
+env
+
+# Runtime state must never be baked into the image
+data
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Editor / OS noise
+.workbuddy
+.idea
+.vscode
+.DS_Store
+Thumbs.db

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Admin</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="/">
+        <img data-brand-logo src="/media/logo.png" alt="LynkAuth">
+        <span>
+          <span class="brand-name" data-brand-name>LynkAuth</span>
+          <span class="brand-tagline" data-brand-tagline></span>
+        </span>
+      </a>
+
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="admin.group_general"></div>
+        <a class="nav-item" href="#/overview" data-route="overview"><span data-icon="grid"></span><span data-i18n="admin.nav_overview"></span></a>
+        <a class="nav-item" href="#/brand" data-route="brand"><span data-icon="palette"></span><span data-i18n="admin.nav_brand"></span></a>
+        <a class="nav-item" href="#/announcements" data-route="announcements"><span data-icon="megaphone"></span><span data-i18n="admin.nav_announcements"></span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="admin.group_access"></div>
+        <a class="nav-item" href="#/upstreams" data-route="upstreams"><span data-icon="key"></span><span data-i18n="admin.nav_upstreams"></span></a>
+        <a class="nav-item" href="#/clients" data-route="clients"><span data-icon="apps"></span><span data-i18n="admin.nav_clients"></span></a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="admin.group_system"></div>
+        <a class="nav-item" href="#/email" data-route="email"><span data-icon="mail"></span><span data-i18n="admin.nav_email"></span></a>
+        <a class="nav-item" href="#/captcha" data-route="captcha"><span data-icon="robot"></span><span data-i18n="admin.nav_captcha"></span></a>
+        <a class="nav-item" href="#/security" data-route="security"><span data-icon="shield"></span><span data-i18n="admin.nav_security"></span></a>
+        <a class="nav-item" href="#/database" data-route="database"><span data-icon="database"></span><span data-i18n="admin.nav_database"></span></a>
+        <a class="nav-item" href="#/mcp" data-route="mcp"><span data-icon="plug"></span><span data-i18n="admin.nav_mcp"></span></a>
+        <a class="nav-item" href="#/logs" data-route="logs"><span data-icon="list"></span><span data-i18n="admin.nav_logs"></span></a>
+        <a class="nav-item" href="#/users" data-route="users"><span data-icon="users"></span><span data-i18n="admin.nav_users"></span></a>
+        <a class="nav-item" href="#/sessions" data-route="sessions"><span data-icon="monitor"></span><span data-i18n="admin.nav_sessions"></span></a>
+        <a class="nav-item" href="#/backups" data-route="backups"><span data-icon="archive"></span><span data-i18n="admin.nav_backups"></span></a>
+        <a class="nav-item" href="#/update" data-route="update"><span data-icon="refresh"></span><span data-i18n="admin.nav_update"></span></a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="btn-icon menu-toggle" type="button" data-menu-toggle aria-label="Menu"></button>
+        <div class="topbar-title" id="page-title"></div>
+        <div class="topbar-actions">
+          <button class="btn-icon" type="button" id="admin-lock" aria-label=""></button>
+          <select class="select" data-language-select aria-label="Language"></select>
+          <button class="btn-icon" type="button" data-theme-toggle></button>
+          <span class="user-chip" title="admin">
+            <span class="avatar" aria-hidden="true">A</span>
+            <span>admin</span>
+          </span>
+          <button class="btn-icon" type="button" data-logout title="Sign out"></button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <main class="content" id="admin-view"></main>
+        <footer class="page-foot" data-site-footer></footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script src="/js/vendor/qrcode.js"></script>
+  <script type="module" src="/js/admin/main.js"></script>
+</body>
+</html>

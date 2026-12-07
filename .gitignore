@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Runtime data. config.json is committed on purpose: it only carries defaults and
+# empty secrets — the JWT key pair, security.secret_key and the admin password
+# are generated locally on first start and written back to that copy.
+data/
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db

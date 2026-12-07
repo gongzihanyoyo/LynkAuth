@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sign in</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-bg hidden" data-brand-bg></div>
+
+  <div class="auth-controls">
+    <select class="select" data-language-select aria-label="Language"></select>
+    <button type="button" class="btn-icon" data-theme-toggle></button>
+  </div>
+
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="/">
+        <img data-brand-logo src="/media/logo.png" alt="LynkAuth">
+        <span>
+          <span class="brand-name" data-brand-name>LynkAuth</span>
+          <span class="brand-tagline" data-brand-tagline></span>
+        </span>
+      </a>
+
+      <div>
+        <h2 class="auth-headline" data-i18n="login.headline"></h2>
+        <p class="auth-subline" data-i18n="login.subline"></p>
+      </div>
+
+      <div class="auth-features" id="login-features"></div>
+
+    </section>
+
+    <section class="auth-card">
+      <h1 data-i18n="login.title"></h1>
+      <p class="subtitle" data-i18n="login.subtitle"></p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" data-tab="password" role="tab" aria-selected="true" data-i18n="login.tab_password"></button>
+        <button type="button" class="tab" data-tab="email" role="tab" aria-selected="false" data-i18n="login.tab_email"></button>
+        <button type="button" class="tab hidden" data-tab="passkey" role="tab" aria-selected="false" data-i18n="login.tab_passkey"></button>
+      </div>
+
+      <div class="form-error mt-2" id="form-error" role="alert"></div>
+
+      <section id="totp-panel" class="hidden mt-2">
+        <h2 class="totp-panel-title" data-i18n="login.totp_title"></h2>
+        <p class="muted small" data-i18n="login.totp_desc"></p>
+        <form id="totp-form" novalidate>
+          <div class="field mt-2">
+            <label for="totp-code" data-i18n="login.totp_code"></label>
+            <input class="input totp-code-input" id="totp-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+          </div>
+          <button class="btn btn-block mt-2" type="submit" id="totp-submit" data-i18n="login.totp_submit"></button>
+        </form>
+        <button class="link-btn mt-2" type="button" id="recovery-login-link" data-i18n="login.use_recovery"></button>
+        <button class="link-btn mt-2" type="button" id="totp-back" data-i18n="login.totp_back"></button>
+      </section>
+
+      <form id="password-form" class="mt-2" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="login-username" data-i18n="login.username"></label>
+          <input class="input" id="login-username" name="username" type="text" autocomplete="username" data-i18n-placeholder="login.username_placeholder" required>
+        </div>
+        <div class="field">
+          <label for="login-password" data-i18n="common.password"></label>
+          <div class="password-wrap">
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" data-i18n-placeholder="login.password_placeholder" required>
+            <button type="button" class="password-toggle" data-password-toggle></button>
+          </div>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="login-remember">
+          <span data-i18n="login.remember"></span>
+        </label>
+        <div class="mt-2" id="captcha-password"></div>
+        <button class="btn btn-block mt-2" type="submit" id="password-submit" data-i18n="login.submit"></button>
+      </form>
+
+      <form id="email-form" class="mt-2 hidden" novalidate>
+        <div class="field">
+          <label for="login-email" data-i18n="register.email"></label>
+          <input class="input" id="login-email" name="email" type="email" autocomplete="email" data-i18n-placeholder="login.email_placeholder" required>
+        </div>
+        <div class="field">
+          <label for="login-code" data-i18n="register.code"></label>
+          <div class="input-group">
+            <input class="input" id="login-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" data-i18n-placeholder="login.code_placeholder" required>
+            <button type="button" class="btn btn-ghost" id="send-code" data-i18n="login.send_code"></button>
+          </div>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="email-remember">
+          <span data-i18n="login.remember"></span>
+        </label>
+        <div class="mt-2" id="captcha-email-code"></div>
+        <button class="btn btn-block mt-2" type="submit" id="email-submit" data-i18n="login.email_login"></button>
+      </form>
+
+      <section id="passkey-panel" class="hidden mt-2">
+        <p class="muted small" data-i18n="login.passkey_desc"></p>
+        <button class="btn btn-block mt-2" type="button" id="passkey-login" data-i18n="login.passkey_submit"></button>
+      </section>
+
+      <div class="auth-actions hidden" id="upstream-section">
+        <div class="divider"><span data-i18n="login.or"></span></div>
+        <div class="upstream-list" id="upstream-list"></div>
+      </div>
+
+      <div class="auth-switch hidden" id="forgot-switch">
+        <a href="/reset-password" data-i18n="login.forgot"></a>
+      </div>
+
+      <div class="auth-switch" id="register-switch">
+        <span data-i18n="login.no_account"></span>
+        <a href="/register" data-i18n="login.create_account"></a>
+      </div>
+
+      <footer class="auth-footer" data-site-footer></footer>
+    </section>
+  </main>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

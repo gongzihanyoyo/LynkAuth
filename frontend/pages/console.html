@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Console</title>
+  <link rel="icon" href="/media/favicon.ico">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="/">
+        <img data-brand-logo src="/media/logo.png" alt="LynkAuth">
+        <span>
+          <span class="brand-name" data-brand-name>LynkAuth</span>
+          <span class="brand-tagline" data-brand-tagline></span>
+        </span>
+      </a>
+
+      <div class="nav-group">
+        <div class="nav-group-label" data-i18n="console.nav_account"></div>
+        <button class="nav-item is-active" data-view-link="overview" type="button">
+          <span data-icon="grid"></span><span data-i18n="console.nav_overview"></span>
+        </button>
+        <button class="nav-item" data-view-link="profile" type="button">
+          <span data-icon="user"></span><span data-i18n="console.nav_profile"></span>
+        </button>
+        <button class="nav-item" data-view-link="security" type="button">
+          <span data-icon="shield"></span><span data-i18n="console.nav_security"></span>
+        </button>
+        <button class="nav-item" data-view-link="sessions" type="button">
+          <span data-icon="monitor"></span><span data-i18n="console.nav_sessions"></span>
+        </button>
+        <button class="nav-item" data-view-link="apps" type="button">
+          <span data-icon="apps"></span><span data-i18n="console.nav_apps"></span>
+        </button>
+        <button class="nav-item" data-view-link="myapps" type="button">
+          <span data-icon="plug"></span><span data-i18n="console.nav_myapps"></span>
+        </button>
+        <button class="nav-item" data-view-link="logs" type="button">
+          <span data-icon="list"></span><span data-i18n="console.nav_logs"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="btn-icon menu-toggle" type="button" data-menu-toggle aria-label="Menu"></button>
+        <div class="topbar-title" id="page-title"></div>
+        <div class="topbar-actions">
+          <select class="select" data-language-select aria-label="Language"></select>
+          <button class="btn-icon" type="button" data-theme-toggle></button>
+          <button class="user-chip" type="button" data-view-link="profile">
+            <span class="avatar" id="chip-avatar"></span>
+            <span id="chip-name"></span>
+          </button>
+          <button class="btn-icon" type="button" data-logout title="Sign out"></button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+      <main class="content">
+        <section class="view" data-view="overview">
+          <h1 class="section-title"><span data-welcome></span></h1>
+          <p class="section-desc" data-i18n="console.overview_desc"></p>
+
+          <div class="form-note hidden" id="email-banner">
+            <span data-i18n="console.email_required_banner"></span>
+            <a href="#security" data-view-link="security" class="link-btn" data-i18n="console.email_required_cta"></a>
+          </div>
+
+          <div class="grid-3">
+            <div class="stat">
+              <div class="label" data-i18n="console.email_status"></div>
+              <div class="value" id="stat-email" style="font-size:18px">—</div>
+              <div class="sub" id="stat-email-sub"></div>
+            </div>
+            <div class="stat">
+              <div class="label" data-i18n="console.nav_apps"></div>
+              <div class="value" id="stat-apps">0</div>
+              <div class="sub" data-i18n="console.apps_desc"></div>
+            </div>
+            <div class="stat">
+              <div class="label" data-i18n="console.identities_title"></div>
+              <div class="value" id="stat-identities">0</div>
+              <div class="sub" data-i18n="console.identities_desc"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-2">
+            <div class="card mb-0">
+              <div class="card-header">
+                <div>
+                  <h2 data-i18n="console.account"></h2>
+                  <div class="card-desc" data-i18n="console.account_desc"></div>
+                </div>
+              </div>
+              <div class="row items-center gap-2">
+                <div id="account-avatar"></div>
+                <div class="flex-1">
+                  <div id="account-name" style="font-weight:650"></div>
+                  <div class="muted small" id="account-username"></div>
+                  <div class="faint small" id="account-joined"></div>
+                </div>
+              </div>
+              <div class="metric-list mt-2" id="account-metrics"></div>
+            </div>
+
+            <div class="card mb-0">
+              <div class="card-header">
+                <div>
+                  <h2 data-i18n="console.announcements"></h2>
+                  <div class="card-desc" data-i18n="console.announcements_desc"></div>
+                </div>
+              </div>
+              <div id="announcements-list"></div>
+            </div>
+          </div>
+
+          <div class="card mt-2 mb-0">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.recent_logs"></h2>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-view-link="logs" data-i18n="admin.view_logs"></button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th data-i18n="console.action"></th>
+                    <th data-i18n="common.time"></th>
+                    <th data-i18n="common.ip"></th>
+                  </tr>
+                </thead>
+                <tbody id="recent-logs-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="profile">
+          <h1 class="section-title" data-i18n="console.profile_title"></h1>
+          <p class="section-desc" data-i18n="console.profile_desc"></p>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.avatar"></h2>
+                <div class="card-desc" data-avatar-hint></div>
+              </div>
+            </div>
+            <div class="row items-center gap-2">
+              <div id="profile-avatar"></div>
+              <div class="row gap-1 wrap">
+                <button class="btn btn-ghost" type="button" id="avatar-upload" data-i18n="console.upload_avatar"></button>
+                <button class="btn btn-ghost" type="button" id="avatar-remove" data-i18n="console.remove_avatar"></button>
+                <input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="profile-form" novalidate>
+              <div class="field">
+                <label for="profile-nickname" data-i18n="console.nickname"></label>
+                <input class="input" id="profile-nickname" type="text" maxlength="64">
+                <span class="hint" data-i18n="console.nickname_hint"></span>
+              </div>
+              <div class="field">
+                <label for="profile-language" data-i18n="console.language"></label>
+                <select class="select" id="profile-language"></select>
+                <span class="hint" data-i18n="console.language_hint"></span>
+              </div>
+              <div class="row-end">
+                <button class="btn" type="submit" id="profile-save" data-i18n="console.save_profile"></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="metric-list">
+              <div class="metric-line"><span data-i18n="common.username"></span><span id="profile-username"></span></div>
+              <div class="metric-line"><span data-i18n="console.joined_label"></span><span id="profile-joined"></span></div>
+            </div>
+          </div>
+
+          <div class="card" id="privacy-card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.privacy_title"></h2>
+                <div class="card-desc" data-i18n="console.privacy_desc"></div>
+              </div>
+            </div>
+            <div class="row gap-1 wrap">
+              <button class="btn btn-ghost" type="button" id="export-data" data-i18n="console.export_data"></button>
+              <button class="btn btn-danger-ghost" type="button" id="delete-account" data-i18n="console.delete_account"></button>
+            </div>
+            <div class="hint mt-2 hidden" id="export-hint" data-i18n="console.export_hint"></div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="security">
+          <h1 class="section-title" data-i18n="console.security_title"></h1>
+          <p class="section-desc" data-i18n="console.security_desc"></p>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.password_title"></h2>
+                <div class="card-desc" id="password-desc" data-i18n="console.password_desc"></div>
+              </div>
+              <div class="card-actions"><span class="badge" id="password-state"></span></div>
+            </div>
+            <div class="form-note hidden" id="password-hint" data-i18n="console.set_password_hint"></div>
+            <form id="password-form" novalidate>
+              <div class="field" id="current-password-field">
+                <label for="current-password" data-i18n="console.current_password"></label>
+                <div class="password-wrap">
+                  <input class="input" id="current-password" type="password" autocomplete="current-password">
+                  <button type="button" class="password-toggle" data-password-toggle></button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="new-password" data-i18n="console.new_password"></label>
+                  <div class="password-wrap">
+                    <input class="input" id="new-password" type="password" autocomplete="new-password">
+                    <button type="button" class="password-toggle" data-password-toggle></button>
+                  </div>
+                  <div class="field-hint" data-i18n="policy.title"></div>
+                  <div class="policy-list" data-password-policy></div>
+                </div>
+                <div class="field">
+                  <label for="confirm-password" data-i18n="console.confirm_password"></label>
+                  <div class="password-wrap">
+                    <input class="input" id="confirm-password" type="password" autocomplete="new-password">
+                    <button type="button" class="password-toggle" data-password-toggle></button>
+                  </div>
+                </div>
+              </div>
+              <div class="row-end">
+                <button class="btn" type="submit" id="password-submit" data-i18n="console.update_password"></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.totp_title"></h2>
+                <div class="card-desc" data-i18n="console.totp_desc"></div>
+              </div>
+              <div class="card-actions"><span class="badge" id="totp-state"></span></div>
+            </div>
+            <div id="totp-body"></div>
+          </div>
+
+          <div class="card hidden" id="passkey-card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.passkey_title"></h2>
+                <div class="card-desc" data-i18n="console.passkey_desc"></div>
+              </div>
+              <div class="card-actions"><span class="badge" id="passkey-state"></span></div>
+            </div>
+            <div id="passkey-body"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.email_title"></h2>
+                <div class="card-desc" data-i18n="console.email_desc"></div>
+              </div>
+            </div>
+            <div class="metric-list mb-2">
+              <div class="metric-line"><span data-i18n="console.current_email"></span><span id="current-email"></span></div>
+            </div>
+            <form id="email-form" novalidate>
+              <div class="field">
+                <label for="new-email" data-i18n="console.new_email"></label>
+                <input class="input" id="new-email" type="email" autocomplete="email" data-i18n-placeholder="login.email_placeholder">
+                <span class="hint" data-i18n="console.email_code_hint"></span>
+              </div>
+              <div class="field">
+                <label for="email-code" data-i18n="register.code"></label>
+                <div class="input-group">
+                  <input class="input" id="email-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" data-i18n-placeholder="login.code_placeholder">
+                  <button class="btn btn-ghost" type="button" id="bind-send-code" data-i18n="register.send_code"></button>
+                </div>
+                <div class="mt-1" id="captcha-bind"></div>
+              </div>
+              <div class="field" id="email-password-field">
+                <label for="email-password" data-i18n="console.current_password"></label>
+                <div class="password-wrap">
+                  <input class="input" id="email-password" type="password" autocomplete="current-password">
+                  <button type="button" class="password-toggle" data-password-toggle></button>
+                </div>
+                <span class="hint" data-i18n="console.email_password_hint"></span>
+              </div>
+              <div class="row-end">
+                <button class="btn" type="submit" id="email-submit" data-i18n="console.change_email"></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.identities_title"></h2>
+                <div class="card-desc" data-i18n="console.identities_desc"></div>
+              </div>
+            </div>
+            <div id="identities-list"></div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="sessions">
+          <h1 class="section-title" data-i18n="console.sessions_title"></h1>
+          <p class="section-desc" data-i18n="console.sessions_desc"></p>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.sessions_active"></h2>
+                <div class="card-desc" data-i18n="console.sessions_active_desc"></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-ghost btn-sm" type="button" id="revoke-other-sessions" data-i18n="console.sessions_revoke_others"></button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th data-i18n="console.sessions_device"></th>
+                    <th data-i18n="common.ip"></th>
+                    <th data-i18n="console.sessions_signed_in"></th>
+                    <th data-i18n="console.sessions_last_seen"></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 data-i18n="console.devices_title"></h2>
+                <div class="card-desc" data-i18n="console.devices_desc"></div>
+              </div>
+            </div>
+            <div id="devices-list"></div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="apps">
+          <h1 class="section-title" data-i18n="console.apps_title"></h1>
+          <p class="section-desc" data-i18n="console.apps_desc"></p>
+          <div class="card">
+            <div id="apps-list"></div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="myapps">
+          <div class="row-between wrap gap-1">
+            <div>
+              <h1 class="section-title" data-i18n="console.myapps_title"></h1>
+              <p class="section-desc" data-i18n="console.myapps_desc"></p>
+            </div>
+            <button class="btn" type="button" id="myapp-add" data-i18n="console.myapp_add"></button>
+          </div>
+          <div class="card">
+            <div id="myapps-list"></div>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="logs">
+          <h1 class="section-title" data-i18n="console.logs_title"></h1>
+          <p class="section-desc" data-i18n="console.logs_desc"></p>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th data-i18n="console.action"></th>
+                    <th data-i18n="console.target"></th>
+                    <th data-i18n="common.time"></th>
+                    <th data-i18n="admin.logs_ip"></th>
+                  </tr>
+                </thead>
+                <tbody id="logs-body"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <button class="btn btn-ghost btn-sm" type="button" id="logs-prev" data-i18n="common.previous"></button>
+              <span id="logs-page"></span>
+              <button class="btn btn-ghost btn-sm" type="button" id="logs-next" data-i18n="common.next"></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+        <footer class="page-foot" data-site-footer></footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/vendor/marked.js"></script>
+  <script src="/js/vendor/qrcode.js"></script>
+  <script type="module" src="/js/console.js"></script>
+</body>
+</html>
