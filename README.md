@@ -18,9 +18,10 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 
 ## Features
 
-- [x] Easy to use, and get started quickly.
+- [x] UI is clean, and easy to use.
+- [x] No build needed, start up in seconds.
+- [x] Rich configurations, customize to your heart's content.
 - [x] Fully supports standard OIDC 1.0 / OAuth 2.0 capabilities.
-- [x] Highly customizable, allowing to create your own brand.
 - [x] i18n support, enabling to serve the world.
 - [x] CAPTCHA, TOTP, Passkeys, Email, MCP, etc.
 
