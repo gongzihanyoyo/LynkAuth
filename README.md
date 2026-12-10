@@ -37,7 +37,35 @@ docker run -d --name lynkauth -p 2501:2501 gongzihanyoyo/lynkauth:v0.1.26111701
 - Docker Compose
 
 ```docker compose
-Comming Soon
+services:
+  lynkauth:
+    image: gongzihanyoyo/lynkauth:latest
+    container_name: lynkauth
+    restart: unless-stopped
+    ports:
+      - "2501:2501"
+    environment:
+      LYNKAUTH_CONFIG: /app/conf/config.json
+      LYNKAUTH_HOST: 0.0.0.0
+      LYNKAUTH_PORT: "2501"
+      TZ: Asia/Shanghai
+    volumes:
+      # conf/ holds config.json (and nothing else is required).
+      - ./conf:/app/conf
+      # data/ holds SQLite, uploads, the IP database and backups.
+      - ./data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os,urllib.request; port=os.environ.get('LYNKAUTH_PORT','2501'); urllib.request.urlopen('http://127.0.0.1:'+port+'/api/public/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
 ```
 
 ## Start From Source Code
