@@ -96,39 +96,9 @@ python main.py
 
 Then visit <http://127.0.0.1:2501> (Default).
 
-## About `config.json`
+## Documentations
 
-1. Rules of load
-
-By default, it reads the `config.json` file in the project root directory. The environment variable `LYNKAUTH_CONFIG` can be used to specify a different path (relative paths will be resolved based on the project root directory).
-
-- Missing files → Generate with default values; missing fields → Fill with default values and write back; unknown fields → Ignore at runtime but **retain in the file** to prevent old versions from overwriting new configuration.
-- The write operation employs the "temporary file + atomic replacement" method, renaming and backing up the corrupted old file before writing.
-
-The fields saved in the backend "Settings" page will be immediately written to `config.json` and take effect; exceptions include `server.host` / `server.port` (the interface will prompt a process restart after saving) and database switching (which requires a forced re-login).
-
-The `config.json` file contains the JWT private key and administrator password. **Do not commit it to repo directly**.
-
-2. `brand`
-
-| Field | Default Value | Description |
-| --- | --- | --- |
-| `name` | `LynkAuth` | Platform Name |
-| `tagline` | `{"zh-CN": "统一身份认证平台", "en": "Unified identity platform"}` | Subtitle |
-| `logo` | `/media/logo.png` | Logo address |
-| `background_image` | `""` | Login page background image |
-| `theme_color` | `#5b7cfa` | Theme color |
-| `footer_text` | `""` | Footer copyright/description text |
-| `footer_links[]` | Terms of Use, Privacy Policy | Footer Links |
-| `robots_txt` | Built-in default rule | `/robots.txt` |
-| `terms.mode` | `internal` | `internal` built-in page; `external` redirects to url |
-| `terms.url` | `""` | The redirect address when `mode=external` |
-| `terms.title` | Multilingual title | Agreement page title |
-| `terms.content` | Multilingual Markdown | Agreement text |
-| `terms.updated_at` | `0` | Last updated timestamp (s), automatically written |
-| `privacy.*` | ditto | Privacy policy, structured in accordance with `terms` |
-
-
+comming soon
 
 ## License
 
