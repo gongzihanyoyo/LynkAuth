@@ -25,14 +25,12 @@ by [**Jitaimei Studio**](https://www.jitaimei.top)
 - [x] i18n support, enabling to serve the world.
 - [x] CAPTCHA, TOTP, Passkeys, Email, MCP, etc.
 
-…
-
 ## Quick Start
 
 - Fast launch
 
 ```bash
-docker run -d --name lynkauth -p 2501:2501 gongzihanyoyo/lynkauth:v0.1.26111701
+docker run -d --name lynkauth -p 2501:2501 gongzihanyoyo/lynkauth:latest
 ```
 
 - Docker Compose
