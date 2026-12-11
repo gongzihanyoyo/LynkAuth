@@ -1,7 +1,9 @@
 services:
   lynkauth:
+    # Published image. Comment `build` out (or run `docker compose pull`) to
+    # use the prebuilt image instead of building this checkout locally.
     build: .
-    image: lynkauth:0.1.26120701
+    image: gongzihanyoyo/lynkauth:latest
     container_name: lynkauth
     restart: unless-stopped
     ports:

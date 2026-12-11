@@ -1,5 +1,5 @@
 import { api, setPendingCaptchaToken } from "../api.js";
-import { getLocale, getSupported, t } from "../i18n/index.js";
+import { errorText, getLocale, getSupported, t } from "../i18n/index.js";
 import {
   avatarHtml,
   confirmDialog,
@@ -1083,13 +1083,17 @@ function openUpstreamEditor(item, data, onSaved) {
     secretWrapper.appendChild(secretWrap);
     const secretHint = document.createElement("span");
     secretHint.className = "hint";
-    secretHint.textContent = model.client_secret_set ? t("admin.up_secret_keep") : "";
+    secretHint.textContent = "";
     secretWrapper.appendChild(secretHint);
     container.appendChild(secretWrapper);
     let secretLoaded = false;
     secretInput.addEventListener("input", () => {
       model.client_secret = secretInput.value;
-      if (!secretLoaded) return;
+      if (!secretLoaded) {
+        // Typing a replacement hides the "unlock to view" hint.
+        if (secretInput.value) secretHint.textContent = "";
+        return;
+      }
       // An unlocked field that is emptied really deletes the stored secret,
       // instead of silently keeping the old one.
       if (!secretInput.value) {
@@ -1097,7 +1101,7 @@ function openUpstreamEditor(item, data, onSaved) {
         secretHint.textContent = t("admin.up_secret_will_clear");
       } else {
         model.client_secret_clear = false;
-        secretHint.textContent = t("admin.up_secret_keep");
+        secretHint.textContent = "";
       }
     });
 
@@ -1115,7 +1119,7 @@ function openUpstreamEditor(item, data, onSaved) {
           model.client_secret_clear = false;
           secretLoaded = true;
           secretInput.value = value;
-          secretHint.textContent = t("admin.up_secret_keep");
+          secretHint.textContent = "";
         })
         .catch((error) => {
           if (error && error.code === "unlock_required") {

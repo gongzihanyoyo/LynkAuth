@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import re
-import time
 from datetime import datetime, timezone
 from typing import Any
 
@@ -15,7 +14,11 @@ from .utils import now_ts
 from .version import VERSION, VERSION_ID, PROJECT_URL
 
 API_ROOT = "https://api.github.com"
-MAX_RETRIES = 3
+# GitHub is not reachable from every network. These public mirrors take the
+# full GitHub URL as a path suffix (and inject a pooled token), so a rate limit
+# or a timeout on the official API degrades silently instead of failing.
+GH_PROXY_BASES = ("https://gh-proxy.com", "https://gh-proxy.org")
+REQUEST_TIMEOUT = 5.0
 CHECK_INTERVAL = 3600
 
 
@@ -89,6 +92,11 @@ def _published_at(value: Any) -> int:
         return 0
 
 
+def _sources(repo: str) -> list[str]:
+    official = f"{API_ROOT}/repos/{repo}/releases?per_page=30"
+    return [official] + [f"{base}/{official}" for base in GH_PROXY_BASES]
+
+
 def _fetch(repo: str) -> list[dict[str, Any]]:
     headers = {
         "Accept": "application/vnd.github+json",
@@ -96,24 +104,24 @@ def _fetch(repo: str) -> list[dict[str, Any]]:
         "X-GitHub-Api-Version": "2022-11-28",
     }
     last_error = ""
-    for attempt in range(MAX_RETRIES):
+    for url in _sources(repo):
         try:
-            with httpx.Client(timeout=12, follow_redirects=True) as client:
-                response = client.get(f"{API_ROOT}/repos/{repo}/releases?per_page=30", headers=headers)
-            if response.status_code == 200:
-                payload = response.json()
-                return payload if isinstance(payload, list) else []
-            if response.status_code == 404:
-                raise UpdateError("not_found", "repository or releases not found")
-            last_error = f"GitHub replied {response.status_code}"
-            if response.status_code < 500 and response.status_code != 429:
-                break
-        except UpdateError:
-            raise
+            with httpx.Client(timeout=REQUEST_TIMEOUT, follow_redirects=True) as client:
+                response = client.get(url, headers=headers)
         except Exception as exc:
             last_error = str(exc)
-        if attempt < MAX_RETRIES - 1:
-            time.sleep(1 + attempt)
+            continue
+        if response.status_code == 200:
+            try:
+                payload = response.json()
+            except ValueError as exc:
+                last_error = f"invalid JSON: {exc}"
+                continue
+            return payload if isinstance(payload, list) else []
+        if response.status_code == 404:
+            raise UpdateError("not_found", "repository or releases not found")
+        last_error = f"GitHub replied {response.status_code}"
+        # Rate limits and server errors are exactly what the mirrors are for.
     raise UpdateError("request_failed", last_error or "request failed")
 
 

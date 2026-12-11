@@ -5,8 +5,8 @@ build id (date plus the sequence number of the iteration on that day).
 Internal comparisons should use VERSION_ID.
 """
 
-VERSION = "0.1.26120701"
-VERSION_ID = "26120701"
+VERSION = "1.0.26121102"
+VERSION_ID = "26121102"
 
 PRODUCT_NAME = "LynkAuth"
 COMPANY = "Jitaimei Studio"

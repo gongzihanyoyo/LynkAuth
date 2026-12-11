@@ -16,6 +16,7 @@ import os
 import secrets
 import shutil
 import sqlite3
+import subprocess
 import zipfile
 import sys
 import tempfile
@@ -2153,6 +2154,43 @@ def main() -> int:
             json={"auto": True, "channel": "stable"},
             headers={"X-CSRF-Token": admin_csrf},
         )
+        # The official GitHub API is not reachable everywhere; the checker must
+        # fall through to the mirror without changing the parsed result.
+        calls: list[str] = []
+
+        class FakeResponse:
+            status_code = 200
+
+            def json(self):
+                return [{"tag_name": "v1.0.1", "name": "1.0.1", "published_at": "2026-12-10T00:00:00Z"}]
+
+        class FakeClient:
+            def __init__(self, **kwargs):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def get(self, url, headers=None):
+                calls.append(url)
+                if url.startswith("https://api.github.com"):
+                    raise RuntimeError("network unreachable")
+                return FakeResponse()
+
+        original_client = update_module.httpx.Client
+        update_module.httpx.Client = FakeClient
+        try:
+            releases = update_module._fetch("gongzihanyoyo/LynkAuth")
+        finally:
+            update_module.httpx.Client = original_client
+        check(releases and releases[0]["tag_name"] == "v1.0.1", "mirror fallback returns releases")
+        check(
+            calls[1:] and calls[1].startswith("https://gh-proxy.com/https://api.github.com"),
+            "mirror rewrites the official API URL",
+        )
 
         print("\n[full backup archive]")
         response = admin.post("/api/admin/backups", headers={"X-CSRF-Token": admin_csrf})
@@ -2764,6 +2802,27 @@ def main() -> int:
         row = db.db.query_one("SELECT nickname FROM users WHERE id = ?", (alice_id,))
         check(row["nickname"] != "Mutated", "restore reverts database content")
         check(admin.get("/api/admin/settings").status_code == 401, "restore revokes sessions")
+
+        print("\n[frontend module imports]")
+        node = shutil.which("node")
+        if node:
+            result = subprocess.run(
+                [
+                    node,
+                    str(ROOT / "scripts" / "check_frontend_imports.mjs"),
+                    str(ROOT / "frontend" / "js"),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+            check(
+                result.returncode == 0,
+                "frontend helpers are imported",
+                (result.stdout or "") + (result.stderr or ""),
+            )
+        else:
+            print("  skip  node is not installed")
 
         print("\n[legacy schema migration]")
         legacy_path = TEMP / "legacy.db"

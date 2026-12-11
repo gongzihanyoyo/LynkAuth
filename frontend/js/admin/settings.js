@@ -6,6 +6,7 @@ import {
   escapeHtml,
   formatBytes,
   formatDate,
+  formatTime,
   initPasswordToggles,
   openDialog,
   passwordPrompt,
@@ -2337,24 +2338,39 @@ export async function renderUpdateView(root, state) {
     escapeHtml(t("admin.update_view_release")) +
     "</a></div>";
   root.appendChild(card);
-  renderUpdateStatus(card, data);
+  // A rendering slip must not take the manual check button down with it.
+  const paintStatus = () => {
+    try {
+      renderUpdateStatus(card, data);
+    } catch (error) {
+      console.error("[LynkAuth] update status render failed", error);
+    }
+  };
+  paintStatus();
   const button = card.querySelector("#update-check");
   button.addEventListener("click", async () => {
+    // A manual check may take a few seconds (official API, then mirrors), so
+    // say right away that the click registered.
     setBusy(button, true, t("admin.update_checking"));
+    toast(t("admin.update_checking"), "info", 3000);
     try {
       const result = await api.post("/api/admin/update/check");
       data.result = result;
-      renderUpdateStatus(card, data);
-      toast(
-        result.available ? t("admin.update_found") : t("admin.update_latest_version"),
-        "success"
-      );
+      paintStatus();
+      if (result && result.error) {
+        toast(errorText(result.error), "error", 9000);
+      } else if (result && result.available) {
+        const version = (result.latest && result.latest.version) || "";
+        toast(version ? t("admin.update_found") + " " + version : t("admin.update_found"), "success", 9000);
+      } else {
+        toast(t("admin.update_latest_version"), "success", 5000);
+      }
     } catch (error) {
-      toastError(error);
+      toast(errorText(error.code, error.serverMessage, error.params), "error", 9000);
       const fresh = await api.get("/api/admin/update").catch(() => null);
       if (fresh) {
         data.result = fresh.result;
-        renderUpdateStatus(card, data);
+        paintStatus();
       }
     } finally {
       setBusy(button, false);
